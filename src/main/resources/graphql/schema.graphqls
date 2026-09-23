@@ -1,0 +1,6 @@
+enum AccountType { CURRENT_ACCOUNT SAVING_ACCOUNT }
+type BankAccount { id: ID!, createdAt: String!, balance: Float!, currency: String!, type: AccountType!, customerId: ID, customer: Customer }
+type Customer { id: ID!, name: String!, bankAccounts: [BankAccount!]! }
+input BankAccountDTO { balance: Float!, currency: String!, type: AccountType!, customerId: ID }
+type Query { accountsList: [BankAccount!]!, bankAccountById(id: ID!): BankAccount, customers: [Customer!]! }
+type Mutation { addAccount(bankAccount: BankAccountDTO!): BankAccount!, updateAccount(id: ID!, bankAccount: BankAccountDTO!): BankAccount!, deleteAccount(id: ID!): Boolean! }
